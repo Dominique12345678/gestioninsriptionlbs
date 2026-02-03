@@ -1,0 +1,7 @@
+{
+  "name": "LBS Concours 2026 - Management System",
+  "description": "Système automatisé de gestion des inscriptions et des résultats pour Lomé Business School (LBS). Une interface futuriste pour les candidats, administrateurs et super-admins.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
