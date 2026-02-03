@@ -10,37 +10,44 @@ import { AnimatePresence, motion } from 'framer-motion';
 const App: React.FC = () => {
   const [user, setUser] = useState<{ role: UserRole; data?: any } | null>(null);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const mockCandidates: Candidate[] = [
-      {
-        id: 'mock-user-id', // Pour simuler la connexion du candidat actuel
-        registrationNumber: 'LBS-2026-8842',
-        firstName: 'Dovi',
-        lastName: 'Koffi',
-        phone: '90123456',
-        whatsApp: '90123456',
-        bacSeries: 'C',
-        major: 'Systèmes d\'Information',
-        status: 'pending',
-        isConfirmed: false,
-        documents: { bac: true, cv: true, photo: true }
-      },
-      {
-        id: '2',
-        registrationNumber: 'LBS-2026-0002',
-        firstName: 'Marie',
-        lastName: 'Abalo',
-        phone: '91223344',
-        whatsApp: '91223344',
-        bacSeries: 'D',
-        major: 'Management',
-        status: 'validated',
-        isConfirmed: true,
-        documents: { bac: true, cv: true, photo: true }
-      }
-    ];
-    setCandidates(mockCandidates);
+    // Simulation du chargement initial des données
+    const loadData = async () => {
+      const mockCandidates: Candidate[] = [
+        {
+          id: 'mock-user-id', 
+          registrationNumber: 'LBS-2026-8842',
+          firstName: 'Dovi',
+          lastName: 'Koffi',
+          phone: '90123456',
+          whatsApp: '90123456',
+          bacSeries: 'C',
+          major: 'Systèmes d\'Information',
+          status: 'pending',
+          isConfirmed: false,
+          documents: { bac: true, cv: true, photo: true }
+        },
+        {
+          id: '2',
+          registrationNumber: 'LBS-2026-0002',
+          firstName: 'Marie',
+          lastName: 'Abalo',
+          phone: '91223344',
+          whatsApp: '91223344',
+          bacSeries: 'D',
+          major: 'Management',
+          status: 'validated',
+          isConfirmed: true,
+          documents: { bac: true, cv: true, photo: true }
+        }
+      ];
+      setCandidates(mockCandidates);
+      setIsLoading(false);
+    };
+
+    loadData();
   }, []);
 
   const handleUpdateCandidate = (updatedCandidate: Candidate) => {
@@ -54,6 +61,18 @@ const App: React.FC = () => {
   const handleLogout = () => {
     setUser(null);
   };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+        <motion.div 
+          animate={{ rotate: 360 }}
+          transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+          className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full shadow-[0_0_15px_rgba(59,130,246,0.5)]"
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-blue-500/30 overflow-x-hidden">
